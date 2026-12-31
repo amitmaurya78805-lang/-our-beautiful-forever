@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170817">
+<title>Our Beautiful Forever ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:#170817;color:#fff;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+}
+button{
+ border:1px solid #ffb5d0;
+ background:linear-gradient(135deg,#ff438b,#9e276f);
+ color:white;padding:13px 23px;
+ border-radius:30px;margin:8px;
+ font-size:15px;cursor:pointer;
+}
+button:active{transform:scale(.96)}
+section{
+ min-height:90vh;padding:75px 18px;
+ text-align:center;display:flex;
+ flex-direction:column;align-items:center;
+ justify-content:center;
+}
+h1{font-size:clamp(35px,9vw,65px)}
+h2{font-size:32px;color:#ffb5d0;margin-bottom:20px}
+h3{margin:12px 0;color:#ffc4d9}
+p{line-height:1.8;color:#f5dce8}
+.hidden{display:none!important}
+.glow{text-shadow:0 0 15px #ff4b91,0 0 35px #ff4b91}
+.card{
+ width:min(100%,600px);
+ background:#35182e;border:1px solid #a64c78;
+ padding:25px;border-radius:18px;margin:18px auto;
+ box-shadow:0 0 25px #ff438b22;
+}
+.small{font-size:13px;color:#dcb4c8}
+
+/* OPENING */
+#intro{
+ min-height:100vh;
+ background:radial-gradient(circle,#632343,#170817 70%);
+}
+.gift{
+ width:190px;height:140px;position:relative;
+ margin:70px auto 35px;cursor:pointer;
+ animation:bounce 2s infinite;
+}
+.giftbase{
+ position:absolute;bottom:0;width:190px;height:105px;
+ background:#c61d64;border:3px solid #ffb5d0;
+ border-radius:7px;
+}
+.giftlid{
+ position:absolute;top:0;left:-10px;
+ width:210px;height:42px;
+ background:#ff75a8;border:3px solid #ffd2e2;
+ border-radius:7px;z-index:3;transition:1s;
+}
+.ribbonv{
+ position:absolute;top:0;left:78px;
+ width:34px;height:140px;background:#ffd36b;z-index:2;
+}
+.ribbonh{
+ position:absolute;top:53px;left:0;
+ width:190px;height:28px;background:#ffd36b;z-index:2;
+}
+.bow{position:absolute;top:-48px;left:66px;font-size:55px;z-index:4}
+.gift.open .giftlid{transform:translateY(-125px) rotate(-15deg)}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+
+/* STORY */
+.timeline{
+ width:min(100%,500px);text-align:left;
+ border-left:3px solid #ff609e;margin:30px auto;
+}
+.timeline article{padding:15px 20px;position:relative}
+.timeline article:before{
+ content:"❤";position:absolute;left:-14px;
+ background:#ff438b;border-radius:50%;padding:3px;
+}
+
+/* LETTER */
+.envelope{
+ background:linear-gradient(135deg,#ffc2d9,#a33c70);
+ color:#46152e;padding:35px;
+ border-radius:15px;width:min(100%,500px);
+ margin:20px auto;box-shadow:0 0 25px #ff438b55;
+}
+.letter{
+ background:#fff0f6;color:#52213a;
+ width:min(100%,600px);padding:25px;
+ border-radius:12px;text-align:left;
+ line-height:1.9;margin:20px auto;
+}
+.letter p{color:#52213a;white-space:pre-wrap}
+
+/* PHOTOS */
+.gallery{
+ width:min(100%,850px);display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;margin:25px auto;
+}
+.photo{
+ background:#fff;color:#56243c;padding:9px 9px 20px;
+ transform:rotate(-2deg);cursor:pointer;
+ box-shadow:0 5px 20px #0008;transition:.3s;
+}
+.photo:nth-child(even){transform:rotate(2deg)}
+.photo:hover{transform:scale(1.04) rotate(0)}
+.photo img{
+ width:100%;height:220px;object-fit:cover;
+ background:#e8d4df;display:block;
+}
+.photo p{color:#56243c;font-size:13px;margin-top:10px}
+.photo .missing{
+ height:220px;display:flex;align-items:center;
+ justify-content:center;color:#56243c;
+ background:#f3dce8;font-size:14px;
+}
+@media(max-width:420px){
+ .photo img,.photo .missing{height:165px}
+}
+
+/* VIEWER */
+#viewer{
+ position:fixed;inset:0;background:#080308f5;
+ z-index:100;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+}
+#viewer img{max-width:95%;max-height:75vh;object-fit:contain}
+#viewer p{margin:12px}
+
+/* GAME */
+.gameboxes{display:flex;flex-wrap:wrap;justify-content:center}
+.gamebox{font-size:45px;padding:20px 13px;width:95px}
+#result{min-height:90px;color:#ffbad3;margin:20px}
+
+/* MUSIC */
+.musicbar{
+ position:fixed;bottom:12px;right:10px;
+ z-index:90;background:#3b1930;
+ border:1px solid #ff9cbe;border-radius:35px;
+ padding:5px;
+}
+.musicbar button{margin:0;padding:11px 15px}
+
+/* PARTICLES */
+.particle{
+ position:fixed;top:-35px;z-index:80;
+ pointer-events:none;animation:fall linear forwards;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(500deg);opacity:0}
+}
+
+/* ENDING */
+#ending{
+ min-height:100vh;
+ background:radial-gradient(circle,#702449,#170817);
+}
+.bigheart{font-size:100px;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+footer{text-align:center;padding:30px;color:#c99aaf}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="music" loop preload="none">
+ <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="musicbar">
+ <button id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+</div>
+
+<!-- OPENING -->
+<section id="intro">
+ <p>✨ A surprise made with love ✨</p>
+ <h1 class="glow">Our Beautiful Forever</h1>
+ <h3>2027 ❤️</h3>
+
+ <div class="gift" id="gift" onclick="openGift()">
+  <div class="giftlid"></div>
+  <div class="giftbase"></div>
+  <div class="ribbonv"></div>
+  <div class="ribbonh"></div>
+  <div class="bow">🎀</div>
+ </div>
+
+ <h3 id="taptext">Tap the gift to open 💝</h3>
+
+ <div id="introMessage" class="hidden">
+  <h1 class="glow">My Bubu 🥰</h1>
+  <p>For my beautiful Kirti ❤️</p>
+  <button onclick="goTo('story')">Start Our Story 💕</button>
+ </div>
+</section>
+
+<!-- LOVE STORY -->
+<section id="story">
+ <h2>Our Love Story 💗</h2>
+ <p>Some stories are written in books. Ours is written in our hearts.</p>
+
+ <div class="card">
+  <h3>Our Beautiful Beginning</h3>
+  <h1>02 • 06 • 2025</h1>
+  <p>The day our special journey began. ❤️</p>
+ </div>
+
+ <div class="timeline">
+  <article>
+   <h3>The Beginning 🌹</h3>
+   <p>Two hearts started a beautiful journey together.</p>
+  </article>
+  <article>
+   <h3>Our Memories 📸</h3>
+   <p>Every little moment became precious.</p>
+  </article>
+  <article>
+   <h3>Today and Forever 💞</h3>
+   <p>More love, more smiles and countless dreams.</p>
+  </article>
+ </div>
+
+ <button onclick="goTo('letter')">Read My Letter 💌</button>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+ <h2>A Letter For My Bubu 💌</h2>
+ <div class="envelope">
+  <div style="font-size:65px">💌</div>
+  <h3>A message from Amit</h3>
+  <button onclick="showLetter()">Open My Letter</button>
+ </div>
+
+ <div id="letterContent" class="letter hidden">
+  <h3>My Dearest Kirti ❤️</h3>
+  <p id="typed"></p>
+  <p style="text-align:right;margin-top:20px">
+   Forever yours,<br><b>Amit ❤️</b>
+  </p>
+ </div>
+ <button onclick="goTo('memories')">Our Memories 📸</button>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+ <h2>Our Special Memories 📷</h2>
+ <p>Every picture holds a little piece of our story.</p>
+
+ <div class="gallery">
+  <div class="photo" onclick="showPhoto(0)">
+   <img src="./photo1.jpg" alt="Memory 1" onerror="imageError(this,'photo1.jpg')">
+   <p>Our first beautiful memory ❤️</p>
+  </div>
+  <div class="photo" onclick="showPhoto(1)">
+   <img src="./photo2.jpg" alt="Memory 2" onerror="imageError(this,'photo2.jpg')">
+   <p>A beautiful moment 💕</p>
+  </div>
+  <div class="photo" onclick="showPhoto(2)">
+   <img src="./photo3.jpg" alt="Memory 3" onerror="imageError(this,'photo3.jpg')">
+   <p>My Bubu 🥰</p>
+  </div>
+  <div class="photo" onclick="showPhoto(3)">
+   <img src="./photo4.jpg" alt="Memory 4" onerror="imageError(this,'photo4.jpg')">
+   <p>A lovely memory 💗</p>
+  </div>
+  <div class="photo" onclick="showPhoto(4)">
+   <img src="./photo5.jpg" alt="Memory 5" onerror="imageError(this,'photo5.jpg')">
+   <p>Your beautiful smile ❤️</p>
+  </div>
+  <div class="photo" onclick="showPhoto(5)">
+   <img src="./photo6.jpg" alt="Memory 6" onerror="imageError(this,'photo6.jpg')">
+   <p>My favourite person 🌹</p>
+  </div>
+  <div class="photo" onclick="showPhoto(6)">
+   <img src="./photo7.jpg" alt="Memory 7" onerror="imageError(this,'photo7.jpg')">
+   <p>Always together 💞</p>
+  </div>
+  <div class="photo" onclick="showPhoto(7)">
+   <img src="./photo8.png" alt="Memory 8" onerror="imageError(this,'photo8.png')">
+   <p>Our beautiful picture 🥰</p>
+  </div>
+ </div>
+
+ <button onclick="startSlideshow()">▶ Start Slideshow</button>
+ <button onclick="stopSlideshow()">Stop Slideshow</button>
+ <button onclick="goTo('game')">A Little Surprise 🎁</button>
+</section>
+
+<!-- FULLSCREEN VIEWER -->
+<div id="viewer" class="hidden" onclick="closePhoto()">
+ <button>✕ Close</button>
+ <img id="largePhoto" src="" alt="Our memory">
+ <p>Our Beautiful Memories ❤️</p>
+</div>
+
+<!-- GAME -->
+<section id="game">
+ <h2>Choose Your Surprise 🎁</h2>
+ <p>Three gifts are waiting for you.</p>
+
+ <div class="gameboxes">
+  <button class="gamebox" onclick="chooseGift(0)">🎁</button>
+  <button class="gamebox" onclick="chooseGift(1)">🎁</button>
+  <button class="gamebox" onclick="chooseGift(2)">🎁</button>
+ </div>
+
+ <div id="result"></div>
+ <button onclick="resetGame()">Try Again 🔄</button>
+ <button onclick="goTo('ending')">Final Surprise ❤️</button>
+</section>
+
+<!-- GRAND ENDING -->
+<section id="ending">
+ <p>And now, one last thing...</p>
+ <div class="bigheart">❤️</div>
+ <h1 class="glow">Kirti</h1>
+ <h2>My Bubu 🥰</h2>
+ <h2>Happy New Year 2027 ✨</h2>
+ <div class="card">
+  <p>
+   May this new year bring us more happiness,
+   more beautiful memories and endless love.
+   I want to keep choosing you every single day.
+  </p>
+ </div>
+ <h2>I Love You Forever ❤️</h2>
+ <h3>— Amit</h3>
+ <button onclick="fireworks()">Celebrate Our Love 🎆</button>
+ <button onclick="goTo('intro')">Watch Again 💝</button>
+</section>
+
+<footer>Made with endless love by Amit ❤️</footer>
+
+<script>
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+
+async function toggleMusic(){
+ try{
+  if(music.paused){
+   await music.play();
+   musicBtn.textContent="⏸ Pause Music";
+  }else{
+   music.pause();
+   musicBtn.textContent="🎵 Play Music";
+  }
+ }catch(error){
+  alert("Song play nahi hua. Check karo song.mp3 same folder mein hai.");
+  console.error(error);
+ }
+}
+
+async function openGift(){
+ document.getElementById("gift").classList.add("open");
+ document.getElementById("taptext").classList.add("hidden");
+ document.getElementById("introMessage").classList.remove("hidden");
+ particles("❤️",25);
+ particles("🌹",15);
+
+ try{
+  await music.play();
+  musicBtn.textContent="⏸ Pause Music";
+ }catch(error){
+  musicBtn.textContent="🎵 Play Music";
+ }
+}
+
+function goTo(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function particles(symbol,count){
+ for(let i=0;i<count;i++){
+  const el=document.createElement("span");
+  el.className="particle";
+  el.textContent=symbol;
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(15+Math.random()*20)+"px";
+  el.style.animationDuration=(3+Math.random()*5)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),8500);
+ }
+}
+
+setInterval(()=>{
+ particles(Math.random()>.5?"💕":"🌸",1);
+},1200);
+
+// LETTER
+const letterMessage=
+"My Bubu, ❤️\n\nI don't know how to explain how special you are to me. Since 2 June 2025, you have become such a beautiful part of my life. Your smile makes my day better, and every little moment with you means so much to me.\n\nI may not be perfect, but my feelings for you are real. I want to make more memories, share more smiles and stand beside you through every chapter of life.\n\nThank you for being you. You are my favourite person, my happiness and my beautiful forever.\n\nI love you, Kirti. Always and forever. ❤️";
+
+let letterTimer;
+
+function showLetter(){
+ const box=document.getElementById("letterContent");
+ const typed=document.getElementById("typed");
+ box.classList.remove("hidden");
+ typed.textContent="";
+ clearInterval(letterTimer);
+ let i=0;
+ letterTimer=setInterval(()=>{
+  typed.textContent+=letterMessage.charAt(i);
+  i++;
+  if(i>=letterMessage.length)clearInterval(letterTimer);
+ },30);
+}
+
+// PHOTO HANDLING
+const photoFiles=[
+ "./photo1.jpg","./photo2.jpg","./photo3.jpg","./photo4.jpg",
+ "./photo5.jpg","./photo6.jpg","./photo7.jpg","./photo8.png"
+];
+
+function imageError(img,name){
+ const box=document.createElement("div");
+ box.className="missing";
+ box.textContent="Photo missing: "+name;
+ img.replaceWith(box);
+}
+
+function showPhoto(index){
+ const img=document.getElementById("largePhoto");
+ img.src=photoFiles[index];
+ document.getElementById("viewer").classList.remove("hidden");
+}
+
+function closePhoto(){
+ document.getElementById("viewer").classList.add("hidden");
+}
+
+let slideTimer=null;
+let slideIndex=0;
+
+function startSlideshow(){
+ stopSlideshow();
+ showPhoto(slideIndex);
+ slideTimer=setInterval(()=>{
+  slideIndex=(slideIndex+1)%photoFiles.length;
+  document.getElementById("largePhoto").src=photoFiles[slideIndex];
+ },2500);
+}
+
+function stopSlideshow(){
+ clearInterval(slideTimer);
+ slideTimer=null;
+}
+
+// GAME
+const gifts=[
+ "💌 Your message: You are my favourite person, Kirti. I love you! ❤️",
+ "📸 Your memory: Every moment with you is precious to me.",
+ "💍 Final surprise: Amit chooses you, today and forever! 🥰"
+];
+
+let selected=[];
+
+function chooseGift(n){
+ if(selected.includes(n)){
+  document.getElementById("result").textContent="You already opened this gift! 💝";
+  return;
+ }
+ selected.push(n);
+ document.getElementById("result").textContent=gifts[n];
+ particles("💖",12);
+}
+
+function resetGame(){
+ selected=[];
+ document.getElementById("result").textContent="Choose a gift! 🎁";
+}
+
+// FIREWORKS
+function fireworks(){
+ const symbols=["✨","🎆","💖","🌟","❤️","🌹"];
+ for(let i=0;i<25;i++){
+  setTimeout(()=>{
+   particles(symbols[Math.floor(Math.random()*symbols.length)],4);
+  },i*120);
+ }
+}
+
+// INITIAL EFFECT
+particles("🌸",10);
+</script>
+
+</body>
+</html>
